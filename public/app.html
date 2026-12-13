@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review · CodeGuard</title>
+<meta name="description" content="Paste code or open a file and get a review with the exact lines, suggested fixes and a full before-and-after diff.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/app.css">
+<script src="/common.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="in wide bar-in">
+    <a class="brand" href="/" aria-label="CodeGuard home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 4.5 6.8v8.4c0 7 4.9 12.3 11.5 14.3 6.6-2 11.5-7.3 11.5-14.3V6.8L16 2.5Z" fill="var(--accent)"/>
+        <path d="m12.6 11.2-4 4.8 4 4.8M19.4 11.2l4 4.8-4 4.8" fill="none" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>CodeGuard</b>
+    </a>
+    <span class="crumb">Code review</span>
+    <span class="grow"></span>
+    <span class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to check</span>
+    <button class="btn small" id="install" type="button" hidden>Install app</button>
+    <button class="btn small" id="histBtn" type="button" aria-expanded="false" aria-controls="histPanel">History <span class="count" id="histCount"></span></button>
+    <button class="btn small" type="button" data-theme-toggle>☾ Dark</button>
+  </div>
+</header>
+
+<main class="in wide app-main">
+  <section class="panel hist" id="histPanel" aria-labelledby="hist-h" hidden>
+    <div class="panel-head">
+      <h2 id="hist-h">Recent reviews</h2>
+      <button class="btn small" id="clearHist" type="button" hidden>Clear history</button>
+    </div>
+    <div class="body" id="histBody"></div>
+  </section>
+
+  <div class="grid" id="grid">
+    <section class="panel" id="inPanel" aria-labelledby="fname">
+      <div class="panel-head">
+        <span class="filetab" id="fname">untitled</span>
+        <label class="sel" for="lang">Language
+          <select id="lang">
+            <option value="auto">Auto-detect</option>
+            <option>JavaScript</option><option>TypeScript</option><option>Python</option><option>Java</option>
+            <option>C</option><option>C++</option><option>C#</option><option>Go</option><option>Rust</option>
+            <option>PHP</option><option>Ruby</option><option>Swift</option><option>Kotlin</option>
+            <option>SQL</option><option>HTML/CSS</option><option>Bash</option>
+          </select>
+        </label>
+        <button class="btn small" id="wrapToggle" type="button" aria-pressed="false" title="Toggle line wrapping">Wrap</button>
+        <button class="btn small" id="copyCode" type="button" title="Copy editor contents">Copy</button>
+        <button class="btn small" id="upload" type="button">Open file</button>
+        <input id="file" type="file" hidden accept=".js,.mjs,.cjs,.jsx,.ts,.tsx,.py,.java,.c,.h,.cpp,.cc,.hpp,.cs,.go,.rs,.php,.rb,.swift,.kt,.sql,.html,.css,.sh,.txt">
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <textarea id="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code to check"></textarea>
+      </div>
+      <div class="editor-foot">
+        <span class="meta" id="meta"></span>
+        <select id="sampleSelect" aria-label="Load a sample snippet">
+          <option value="">Samples…</option>
+          <option value="js">scores.js (JavaScript)</option>
+          <option value="py">auth.py (Python)</option>
+          <option value="ts">api.ts (TypeScript)</option>
+          <option value="sql">users.sql (SQL)</option>
+        </select>
+        <button class="btn" id="example" type="button" hidden>Load example</button>
+        <button class="btn" id="clear" type="button">Clear</button>
+        <button class="btn primary" id="run" type="button">Check code</button>
+      </div>
+      <form class="gate" id="gate" hidden>
+        <label for="accessCode">Access code</label>
+        <input id="accessCode" type="password" autocomplete="off" required>
+        <button class="btn small primary" type="submit">Save and check</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"><span id="statusText">Loading…</span><button class="linkbtn" id="undo" type="button" hidden>Undo</button></p>
+    </section>
+
+    <section class="panel" aria-labelledby="out-h">
+      <div class="panel-head">
+        <h2 id="out-h">Review</h2>
+        <button class="btn small" id="expand" type="button" aria-pressed="false">Expand review</button>
+      </div>
+      <div id="out"></div>
+    </section>
+  </div>
+  <p class="foot-note">Your code is sent for review only when you press Check code. Recent reviews are saved in this browser only. Reviews are generated by AI and can be wrong, so check each suggestion before you use it.</p>
+</main>
+
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodeGuard — Automated Code Review &amp; Instant Fixes</title>
+<meta name="description" content="Paste code or open a file. CodeGuard finds bugs, points to the exact lines, suggests a fix for each issue, and builds a full before-and-after diff.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:title" content="CodeGuard — Automated Code Review &amp; Instant Fixes">
+<meta property="og:description" content="Find bugs, inspect exact line ranges, and apply verified fixes with a full before-and-after diff.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/common.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="in bar-in">
+    <a class="brand" href="/" aria-label="CodeGuard home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 4.5 6.8v8.4c0 7 4.9 12.3 11.5 14.3 6.6-2 11.5-7.3 11.5-14.3V6.8L16 2.5Z" fill="var(--accent)"/>
+        <path d="m12.6 11.2-4 4.8 4 4.8M19.4 11.2l4 4.8-4 4.8" fill="none" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>CodeGuard</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#languages">Languages</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="grow"></span>
+    <button class="btn small" type="button" data-theme-toggle>☾ Dark</button>
+    <a class="btn small primary" href="/app">Open app</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero-wrap">
+    <section class="in hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>AI-powered review · 16+ languages</div>
+        <h1>Code review that points at the exact line</h1>
+        <p class="lead">Paste code or drop a file. CodeGuard pinpoints bugs, security risks, and edge cases, explains each in plain English, and builds a corrected file with a full before-and-after diff.</p>
+        <div class="cta">
+          <a class="btn primary big" href="/app">
+            Review my code
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn big" href="#how">See how it works</a>
+        </div>
+        <p class="fine">Zero setup · No account required · Installable as a desktop &amp; mobile app</p>
+      </div>
+
+      <figure class="demo" aria-label="Interactive example review">
+        <div class="demo-head">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="demo-tabs" role="tablist" aria-label="Sample files">
+            <button class="demo-tab" type="button" role="tab" aria-selected="true" data-demo-tab="js">scores.js</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="py">auth.py</button>
+            <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="sql">users.sql</button>
+          </div>
+          <span class="vbadge error" id="heroVerdict">Changes requested</span>
+        </div>
+        <div class="demo-body" id="heroDemoBody">
+          <div class="chips">
+            <span class="chip error">3 errors</span>
+            <span class="chip warning">1 warning</span>
+            <span class="chip suggestion">1 better way</span>
+          </div>
+          <article class="issue error">
+            <div class="issue-head">
+              <span class="pill error">Error</span>
+              <h3>Loop reads past the end of the array</h3>
+              <span class="lineref">Line 3</span>
+            </div>
+            <p>i &lt;= scores.length runs one step too far, so scores[i] is undefined on the last pass and total becomes NaN.</p>
+            <div class="dt">
+              <div class="drow"><span class="no c-del">3</span><span class="no c-del"></span><span class="sg c-del">−</span><span class="tx c-del">  for (var i = 0; i &lt;= scores.length; i++) {</span></div>
+              <div class="drow"><span class="no c-add"></span><span class="no c-add">3</span><span class="sg c-add">+</span><span class="tx c-add">  for (let i = 0; i &lt; scores.length; i++) {</span></div>
+            </div>
+          </article>
+          <div class="demo-more">
+            <div class="demo-row"><span class="pill error">Error</span><span class="t">Fetch response is never awaited</span><span class="lineref">Line 10</span></div>
+            <div class="demo-row"><span class="pill error">Error</span><span class="t">Assignment (=) used instead of comparison (===)</span><span class="lineref">Line 12</span></div>
+          </div>
+        </div>
+        <div class="demo-foot">
+          <span>Fix all</span>
+          <span class="stat" id="heroStats"><span class="a">+6</span> <span class="d">−6</span></span>
+          <span class="note" id="heroNote">5 of 5 fixes included</span>
+        </div>
+      </figure>
+    </section>
+  </div>
+
+  <section class="metrics" aria-label="Key capabilities">
+    <div class="in metrics-grid">
+      <div class="metric"><b>16+ Languages</b><span>JS, TS, Python, Go, Rust, SQL &amp; more</span></div>
+      <div class="metric"><b>Exact Line Ranges</b><span>Clamped to your real source lines</span></div>
+      <div class="metric"><b>Zero Server Storage</b><span>History lives only in your browser</span></div>
+      <div class="metric"><b>Installable PWA</b><span>Standalone window on desktop &amp; mobile</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="in">
+      <div class="sec-head">
+        <h2>What you get in every review</h2>
+        <p>Every review reads like feedback from a careful senior engineer—backed by exact line references and drop-in fixes.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h4"/></svg></div>
+          <h3>Exact line targeting</h3>
+          <p>Every finding names the exact line or range it applies to. Jump straight to it in an annotated inline view of your file.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg></div>
+          <h3>Ranked by severity</h3>
+          <p>Errors that break execution, warnings about edge-case risks, and cleaner ways to write working code. Filter by any level.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14.7 6.3 3 3-9.4 9.4H5.3v-3l9.4-9.4Z"/><path d="m12.5 8.5 3 3"/></svg></div>
+          <h3>Drop-in fix per issue</h3>
+          <p>Each finding includes replacement code matching your indentation. Copy a single fix or apply the entire set at once.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg></div>
+          <h3>Full before-and-after diff</h3>
+          <p>Fix all assembles one corrected file and renders the complete diff in unified or side-by-side split view.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Selective patch control</h3>
+          <p>Untick any fix you disagree with and the diff updates immediately. Overlapping edits are flagged rather than silently merged.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></div>
+          <h3>Shareable Markdown reports</h3>
+          <p>Export any review as clean Markdown for pull requests or issue trackers. Recent reviews stay saved locally in your browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="how">
+    <div class="in">
+      <div class="sec-head">
+        <h2>From pasted code to corrected file in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Add your code</h3>
+          <p>Paste a snippet, drag and drop a file onto the editor, or open one from disk. Pick the language or leave it on Auto-detect.</p>
+        </li>
+        <li>
+          <h3>Inspect the review</h3>
+          <p>Issues are ranked by severity. Switch to the Inline tab to read each comment directly underneath the lines it references.</p>
+        </li>
+        <li>
+          <h3>Apply what you agree with</h3>
+          <p>Select the fixes you want, verify the full diff, then copy the corrected file, download it, or load it back into the editor.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="in showcase">
+      <div class="sec-head">
+        <h2>See every change before you accept it</h2>
+        <p>Fix all turns the suggested replacements into one corrected file and shows the complete before-and-after. Nothing touches your code until you approve it, and Undo brings your original back.</p>
+        <p class="cta-inline"><a class="btn primary" href="/app">Try it on the built-in example</a></p>
+      </div>
+      <figure class="demo flat" aria-label="Interactive diff showcase of scores.js">
+        <div class="demo-head">
+          <span class="demo-file">scores.js</span>
+          <span class="stat"><span class="a">+3</span> <span class="d">−3</span></span>
+          <div class="seg-mini" role="group" aria-label="Diff view mode">
+            <button type="button" id="showcaseSplitBtn" aria-pressed="true">Split</button>
+            <button type="button" id="showcaseUnifiedBtn" aria-pressed="false">Unified</button>
+          </div>
+        </div>
+        <div class="dt" id="showcaseSplit">
+          <div class="drow split"><span class="no">1</span><span class="tx">function averageScore(scores) {</span><span class="no">1</span><span class="tx">function averageScore(scores) {</span></div>
+          <div class="drow split"><span class="no c-del">2</span><span class="tx c-del">  var total = 0;</span><span class="no c-add">2</span><span class="tx c-add">  let total = 0;</span></div>
+          <div class="drow split"><span class="no c-del">3</span><span class="tx c-del">  for (var i = 0; i &lt;= scores.length; i++) {</span><span class="no c-add">3</span><span class="tx c-add">  for (let i = 0; i &lt; scores.length; i++) {</span></div>
+          <div class="drow split"><span class="no">4</span><span class="tx">    total += scores[i];</span><span class="no">4</span><span class="tx">    total += scores[i];</span></div>
+          <div class="drow split"><span class="no">5</span><span class="tx">  }</span><span class="no">5</span><span class="tx">  }</span></div>
+          <div class="drow split"><span class="no c-del">6</span><span class="tx c-del">  return total / scores.length</span><span class="no c-add">6</span><span class="tx c-add">  return scores.length ? total / scores.length : 0;</span></div>
+          <div class="drow split"><span class="no">7</span><span class="tx">}</span><span class="no">7</span><span class="tx">}</span></div>
+        </div>
+        <div class="dt" id="showcaseUnified" hidden>
+          <div class="drow"><span class="no">1</span><span class="no">1</span><span class="sg"> </span><span class="tx">function averageScore(scores) {</span></div>
+          <div class="drow"><span class="no c-del">2</span><span class="no c-del"></span><span class="sg c-del">−</span><span class="tx c-del">  var total = 0;</span></div>
+          <div class="drow"><span class="no c-add"></span><span class="no c-add">2</span><span class="sg c-add">+</span><span class="tx c-add">  let total = 0;</span></div>
+          <div class="drow"><span class="no c-del">3</span><span class="no c-del"></span><span class="sg c-del">−</span><span class="tx c-del">  for (var i = 0; i &lt;= scores.length; i++) {</span></div>
+          <div class="drow"><span class="no c-add"></span><span class="no c-add">3</span><span class="sg c-add">+</span><span class="tx c-add">  for (let i = 0; i &lt; scores.length; i++) {</span></div>
+          <div class="drow"><span class="no">4</span><span class="no">4</span><span class="sg"> </span><span class="tx">    total += scores[i];</span></div>
+          <div class="drow"><span class="no">5</span><span class="no">5</span><span class="sg"> </span><span class="tx">  }</span></div>
+          <div class="drow"><span class="no c-del">6</span><span class="no c-del"></span><span class="sg c-del">−</span><span class="tx c-del">  return total / scores.length</span></div>
+          <div class="drow"><span class="no c-add"></span><span class="no c-add">6</span><span class="sg c-add">+</span><span class="tx c-add">  return scores.length ? total / scores.length : 0;</span></div>
+          <div class="drow"><span class="no">7</span><span class="no">7</span><span class="sg"> </span><span class="tx">}</span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="in">
+      <div class="sec-head">
+        <h2>Three severity levels, so you know what to fix first</h2>
+      </div>
+      <div class="sev">
+        <div class="sev-row"><span class="pill error">Error</span><p>The code breaks or does the wrong thing—such as a crash, an unawaited promise, or an assignment in a condition.</p></div>
+        <div class="sev-row"><span class="pill warning">Warning</span><p>A likely bug or security risk that has not bitten yet—such as an unchecked empty list, SQL risk, or an unhandled error.</p></div>
+        <div class="sev-row"><span class="pill suggestion">Better way</span><p>The code works today, but there is a clearer, safer, or more idiomatic way to write it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="languages">
+    <div class="in">
+      <div class="sec-head">
+        <h2>Sixteen languages, one workflow</h2>
+        <p>Pick a language from the menu or leave it on Auto-detect. Other languages often work seamlessly too.</p>
+      </div>
+      <ul class="langs">
+        <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>Go</li>
+        <li>Rust</li><li>PHP</li><li>Ruby</li><li>Swift</li><li>Kotlin</li><li>SQL</li><li>HTML/CSS</li><li>Bash</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="in install">
+      <div class="sec-head">
+        <h2>Install CodeGuard like a native app</h2>
+        <p>Open CodeGuard in any modern browser and choose Install, or Add to Home Screen on mobile. It launches in its own standalone window and keeps your recent reviews offline on your device.</p>
+      </div>
+      <a class="btn big primary" href="/app">Open the app</a>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="in">
+      <div class="sec-head">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is my code stored on a server?</summary>
+          <p>No. CodeGuard does not save your code in any database or log. When you press Check code, your snippet is sent through the serverless function to the configured AI provider (Google Gemini or Anthropic) to generate the review. Recent reviews are stored only in your browser's local storage, where you can delete them at any time.</p>
+        </details>
+        <details>
+          <summary>How reliable are the reviews?</summary>
+          <p>Reviews are generated by an AI model. They catch many bugs, security issues, and edge cases a second pair of eyes would spot, but they can still be wrong or miss context. Always inspect each suggestion before applying it, and keep running your tests and linters.</p>
+        </details>
+        <details>
+          <summary>How much code can I check at once?</summary>
+          <p>Up to 30,000 characters per review, which covers several hundred lines of source code. For larger repositories, review one file or module at a time.</p>
+        </details>
+        <details>
+          <summary>Does CodeGuard modify my original files?</summary>
+          <p>Never. Fix all builds a corrected copy that you can inspect, copy, download, or load into the editor. Your original stays untouched, and Undo restores it in one click.</p>
+        </details>
+        <details>
+          <summary>Which languages does it support?</summary>
+          <p>JavaScript, TypeScript, Python, Java, C, C++, C#, Go, Rust, PHP, Ruby, Swift, Kotlin, SQL, HTML/CSS, and Bash. Other languages also work well when set to Auto-detect.</p>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <p>Once installed as a PWA, the app shell opens offline and lets you browse your saved review history. Running a new AI review requires an internet connection.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="in">
+      <div class="cta-band">
+        <h2>Ready to catch bugs before they ship?</h2>
+        <p>Paste a function or drop a source file into CodeGuard and see what turns up.</p>
+        <a class="btn primary big" href="/app">Review my code</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="CodeGuard home">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2.5 4.5 6.8v8.4c0 7 4.9 12.3 11.5 14.3 6.6-2 11.5-7.3 11.5-14.3V6.8L16 2.5Z" fill="var(--accent)"/>
+            <path d="m12.6 11.2-4 4.8 4 4.8M19.4 11.2l4 4.8-4 4.8" fill="none" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <b>CodeGuard</b>
+        </a>
+        <p>Automated code review that pinpoints exact lines, explains issues clearly, and assembles verified fixes with a full diff.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="/app">Open review app</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#languages">Supported languages</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/manifest.webmanifest">PWA Manifest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>CodeGuard reviews are generated by AI and may contain mistakes. Verify suggestions before shipping.</span>
+      <span>Built for Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>

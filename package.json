@@ -1,0 +1,13 @@
+{
+  "name": "codeguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodeGuard: AI code review website and app for Vercel.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:mock": "CODEGUARD_MOCK=1 node scripts/dev.js",
+    "test": "node --test test/core.test.js test/api.test.js"
+  }
+}
